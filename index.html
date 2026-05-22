@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A little fun quiz 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <!-- ══════════════ HEARTS FALLING ══════════════ -->
+    <div class="hearts-bg">
+        <span>♥</span>
+        <span>♥</span>
+        <span>♥</span>
+        <span>♥</span>
+        <span>♥</span>
+    </div>
+        
+    <!-- ══════════════ INTRO ══════════════ -->
+    <div class="screen active" id="screen-intro">
+        <div><img src="frontCat.gif" alt="frontCat" class ="frontCat"></div>
+
+        <h1>Coded a small project <br><em>Just for you</em></h1>
+        <p class="subtitle">a little fun quiz &nbsp;·&nbsp; follow the clues</p>
+
+        <button class="btn btn-primary" onclick="startHunt()">Open your gift →</button>
+    </div>
+    <!-- ══════════════ CLUE ══════════════ -->
+    <div class="screen" id="screen-clue">
+  <div class="card">
+    <p class="clue-number" id="clue-number">Question 1 of 5</p>
+    <div class="dots" id="dots"></div>
+    <p class="clue-text" id="clue-text"></p>
+    <div class="divider"></div>
+    <div class="input-wrap">
+      <input type="text" id="answer-input" placeholder="your answer..." autocomplete="off"
+        onkeydown="if(event.key==='Enter') checkAnswer()">
+    </div>
+    <p class="hint-text" id="hint-text"></p>
+    <button class="btn btn-primary" onclick="checkAnswer()">Submit ♥</button> 
+    <br>
+    <button class="btn btn-ghost" id="hint-btn" onclick="showHint()">Show a hint</button>
+  </div>
+</div>
+
+<!-- ══════════════ FINAL ══════════════ -->
+<div class="screen" id="screen-final">
+  <div class="card" style="max-width:520px">
+    <p class="clue-number">You made it ♥</p>
+    <div class="final-message" id="final-message"></div>
+    <div class="divider"></div>
+    <p class="signature" id="final-signature"></p>
+  </div>
+  <div class="confetti-wrap" id="confetti"></div>
+</div>
+
+<!-- ══════════════ ENVELOPE ══════════════ -->
+<div class="screen" id="screen-envelope">
+  <p class="pre-title">You finished the quiz</p>
+  <h1 class="env-title">There's a little<br><em>surprise</em> waiting...</h1>
+  <p class="env-sub">Tap the envelope to open your special message</p>
+
+  <div class="env-wrapper" onclick="openEnvelope()" role="button" aria-label="Open envelope">
+    <svg viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="30" width="212" height="126" rx="14" fill="#FBE4ED" stroke="#E8789E" stroke-width="1.5"/>
+      <path d="M4 44 L110 104 L216 44" fill="none" stroke="#F7C4D6" stroke-width="1"/>
+      <path d="M4 156 L80 100" fill="none" stroke="#F7C4D6" stroke-width="0.8"/>
+      <path d="M216 156 L140 100" fill="none" stroke="#F7C4D6" stroke-width="0.8"/>
+      <path d="M4 30 Q4 10 18 10 L110 70 L202 10 Q216 10 216 30 Z" fill="#F4A8C0" stroke="#E8789E" stroke-width="1.5"/>
+      <circle id="env-seal" cx="110" cy="50" r="20" fill="#FBE4ED" stroke="#E8789E" stroke-width="1.5"/>
+      <text x="110" y="57" text-anchor="middle" font-size="18" fill="#C2436A" font-family="serif">♥</text>
+    </svg>
+  </div>
+  <p class="tap-hint">Tap to reveal</p>
+</div>
+
+<!-- ══════════════ LOVE REVEAL ══════════════ -->
+<div class="screen" id="screen-love">
+
+  <div class="heart-burst">
+    <span class="heart-sm">♥</span>
+    <span class="heart-sm">♥</span>
+    <span class="heart-sm">♥</span>
+    <span class="heart-sm">♥</span>
+    <span class="heart-main">♥</span>
+  </div>
+
+  <p class="reveal-eyebrow">A message from Me</p>
+  <h2 class="reveal-title" style="font-family:'Cormorant Garamond',serif; font-weight:300;">
+    Congratulations My sunshine <br>I <em>Moon</em> You
+  </h2>
+  <p class="reveal-sub">Hopefully u got all the questions right!</p>
+
+  <div class="reasons">
+    <div class="reason-card">
+      <span class="reason-icon">♥</span>
+      <p class="reason-text">You're the <strong>first person</strong> I think about every single morning and nightt</p>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">✦</span>
+      <p class="reason-text">I notice <strong>every little thing</strong> you do — and it all means everything</p>
+    </div>
+    <div class="reason-card">
+      <span class="reason-icon">🌙</span>
+      <p class="reason-text">You make me feel <strong>safe</strong> in a way no one else ever has</p>
+    </div>
+  </div>
+
+  <div class="love-note">
+    <p class="note-label">A note for you</p>
+    <p class="note-text">"Thanks for actually doing my silly little quiz. I moon u soo muchhh darling"</p>
+    <p class="note-sign">— Yours always ♥</p>
+  </div>
+
+  <div class="seal-row">
+    <span class="seal-line"></span>
+    <div class="seal-circle">♥</div>
+    <span class="seal-text">Sealed with love</span>
+    <span class="seal-line"></span>
+  </div>
+</div>
+
+<script>
+
+const YOUR_NAME = "Mart";   
+const HIS_NAME  = "My Sunshine ~";    
+
+const CLUES = [
+  {
+    text: "Whats my favourite sweet snack? Excluding yourself 😉",
+    answer: ["Lollipops", "lollipop", "lollies", "lolly"],   
+    hint: "It's something sweet that melts in your mouth, not in your hands"
+  },
+  {
+    text: "Whats my favorite color? Theres 3 colors, u just need to name one of them",
+    answer: ["Blue","dark blood red","black","any shade of blue","dark red","red"],
+    hint: "Ones the color of the sky on a clear day, ones the color of blood, and ones the color of the night"
+  },
+  {
+    text: "Whats my favourite food? I know you know this one, it's the one I always i say i would hav for lunch. What is it?",
+    answer: ["noodles"],
+    hint: "It's something you eat with chopsticks, and it's not rice"
+  },
+  {
+    text: "Whats my favorite text emoji to use? It's the one i use in almost every text, it's a sign of goofyness and a way to express my text tone. What is it?",
+    answer: [":3"],
+    hint: "Means when im like hehe or mishevious or just being cute in general"
+  },
+  {
+    text: "When is our aniversary? The day we became official, the day I confirmed our relationship. Do you remember the date?",
+    answer: ["27/04"],
+    hint: "It's in April, and it's the day I called yah my 'bf'💕 also in format DD/MM"
+  },
+  {
+    text: "Where was our first date? Do you remember the place?",
+    answer: ["Ur house","my house","your house","my place","your place"],   
+    hint: "Theres 3 cats living there, and you know them all by name"
+  },
+  {
+    text: "Whats my favorite to be kissed to far? ",
+    answer: ["neck"],
+    hint: "Not lips, not forehead, not cheeks, but the place ive said is my favourite to be kissed multiple times and i melt everytime"
+  },
+  {
+    text: "Do u remember how u initiated the first we held hands? How did u do it? ",
+    answer: ["Thors Hammer","thor's hammer","thor hammer"],
+    hint: "Its a marvel reference, and Kaya was also there and u said 'Your worthy'"
+  },
+  {
+    text: "Whats my love language? The way i express and receive love the most, its the one that makes me feel the most loved and appreciated. What is it?",
+    answer: ["Quality Time","quality"],
+    hint: "It's not words of affirmation, it's not physical touch, it's not gifts, it's not acts of service, but the one where we spend time together doing things we both enjoy and just being present with each other"
+  },
+  {
+    text: "I'm always with you, even when we're apart. I live in your chest and I beat a little faster whenever you think of him. What am I?",
+    answer: ["heart"],
+    hint: " (x^2+y^2-1)^3-x^2y^3=0 💗"
+  },
+];
+          
+function launchConfetti() {
+  const wrap = document.getElementById('confetti');
+  const pieces = ['♥', '✦', '·', '♡', '✿'];
+  const colors = ['#c9536a', '#ffdba5', '#c9a96e', '#e8c5ce', '#f5dde3'];
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      el.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+      el.style.animationDelay = '0s';
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }, i * 80);
+  }
+}let current = 0;
+let attempts = 0;
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  // re-trigger animation
+  el.style.animation = 'none';
+  el.offsetHeight;
+  el.style.animation = '';
+}
+
+function startHunt() {
+  current = 0;
+  loadClue();
+  show('screen-clue');
+}
+
+function loadClue() {
+  attempts = 0;
+  const clue = CLUES[current];
+  document.getElementById('clue-number').textContent = `Question ${current + 1} of ${CLUES.length}`;
+  document.getElementById('clue-text').textContent = clue.text;
+  document.getElementById('answer-input').value = '';
+  document.getElementById('answer-input').style.borderColor = '';
+  document.getElementById('hint-text').textContent = '';
+  document.getElementById('hint-text').classList.remove('error');
+  document.getElementById('hint-btn').style.display = 'inline-block';
+
+  // dots
+const dots = document.getElementById('dots');
+dots.innerHTML = ''; 
+CLUES.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i < current ? ' done' : '');
+  d.textContent = i < current ? '♥' : '♡';
+  dots.appendChild(d);
+});
+
+  setTimeout(() => document.getElementById('answer-input').focus(), 100);
+}
+// answer checking with multiple correct answers support
+function checkAnswer() {
+  const input = document.getElementById("answer-input");
+  const userInput = input.value.trim().toLowerCase();
+  const correctAnswers = CLUES[current].answer;
+
+  const isCorrect = Array.isArray(correctAnswers)
+    ? correctAnswers.map(a => a.toLowerCase()).includes(userInput)
+    : correctAnswers.toLowerCase() === userInput;
+
+  if (isCorrect) {
+    input.style.borderColor = '#b5e5c8';
+    document.getElementById('hint-text').textContent = '✓ Correct!';
+    document.getElementById('hint-text').style.color = '#5a9e7a';
+    setTimeout(() => {
+      current++;
+      if (current >= CLUES.length) {
+        showFinal();
+      } else {
+        document.getElementById('hint-text').style.color = '#c9536a';
+        loadClue();
+      }
+    }, 900);
+  } else {
+    attempts++;
+    input.classList.remove('shake');
+    void input.offsetWidth;
+    input.classList.add('shake');
+    const msgs = [
+      "Not quite — try again 💭",
+      "Hmm, think a little harder...",
+      "So close! One more try?",
+      `The answer was: "${CLUES[current].answer[0]}" but don't worry, you'll get the next one! :3`,  
+    ];
+    const hint = document.getElementById('hint-text');
+    hint.textContent = msgs[Math.min(attempts - 1, msgs.length - 1)];
+    hint.classList.add('error');
+    setTimeout(() => input.classList.remove('shake'), 400);
+  }
+}
+
+function showHint() {
+  const hint = document.getElementById('hint-text');
+  hint.textContent = '💡 ' + CLUES[current].hint;
+  hint.classList.remove('error');
+  hint.style.color = 'var(--muted)';
+  document.getElementById('hint-btn').style.display = 'none';
+}
+
+function showFinal() {
+  show('screen-final');
+  showEnvelope();
+}
+/* ── envelope transition ── */
+function showEnvelope() {
+  show('screen-envelope');
+}
+
+function openEnvelope() {
+  show('screen-love');
+  spawnConfettiLove();
+}
+
+
+
+</script>
+</body>
+</html>
